@@ -20,12 +20,16 @@ news: true  # includes a list of news items
 openings: true
 under_review_section: true
 under_review_papers:
-  # - title: "When Similarity Fails: Reliable Cache Reuse for Text-to-Image Diffusion Models"
-  #   authors: "Gaofan Zhang, <u>Yuankai Fan</u>*, Bingye Zhou, Yichen Zhong, Jiawei Shao, Xuelong Li*"
-  #   status: "Manuscript under review."
-  #   note: "Submitted to AAAI 2027."
+  - title: "Kernel Holobionts: Exploring Heterogeneous Kernel Co-Execution for Efficient Unified Multimodal Model Training"
+    authors: "Peng Yu, <u>Yuankai Fan (Co-First Authors)</u>, Junxiao Gao, Tian Li, Jiawei Shao, Yin Chen"
+    status: "Manuscript under review."
+    note: "Submitted to OSDI 2027."
+  - title: "ReactServe: Response-Aware Serving for Interactive Action-Conditioned World Models"
+    authors: "Wenbin Li, Hao Du (Co-First Authors), <u>Yuankai Fan (Co-First Authors)</u>, Jiawei Shao, Xuelong Li*"
+    status: "Manuscript under review."
+    note: "Submitted to OSDI 2027."
   - title: "Bridging L2–L3: A Unified KV Offloading System for Serving Large-Scale Language Models"
-    authors: "<u>Yuankai Fan</u>, YiChen Zhong, Jiaqiang Ma, Jianyu Ren, Jiawei Shao, Xuelong Li"
+    authors: "<u>Yuankai Fan</u>, YiChen Zhong, Jiaqiang Ma, Jianyu Ren, Jiawei Shao, Xuelong Li*"
     status: "Manuscript under review."
     note: "Submitted to SIGMOD 2027."
   - title: "MIDAS: Optimizing Mixed-Resolution Inference in DiTs via Discrepancy-Aware Adaptive Scheduling"
