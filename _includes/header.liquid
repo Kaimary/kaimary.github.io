@@ -95,11 +95,17 @@
                   </div>
                 </li>
               {% else %}
-                <li class="nav-item {% if page.url contains p.permalink %}active{% endif %}">
-                  {% if p.permalink contains '/blog/' %}{% assign url = '/blog/' %} {% else %}{% assign url = p.url %}{% endif %}
-                  <a class="nav-link" href="{{ url | relative_url }}">
+                <li class="nav-item {% if p.nav_url == nil and page.url contains p.permalink %}active{% endif %}">
+                  {% if p.nav_url %}
+                    {% assign url = p.nav_url %}
+                  {% elsif p.permalink contains '/blog/' %}
+                    {% assign url = '/blog/' %}
+                  {% else %}
+                    {% assign url = p.url %}
+                  {% endif %}
+                  <a class="nav-link" href="{% if url contains '://' %}{{ url }}{% else %}{{ url | relative_url }}{% endif %}"{% if p.nav_new_tab %} target="_blank" rel="noopener"{% endif %}>
                     {{- p.nav_title | default: p.title }}
-                    {% if page.url contains p.url %}
+                    {% if p.nav_url == nil and page.url contains p.url %}
                       <span class="sr-only">(current)</span>
                     {% endif %}
                   </a>

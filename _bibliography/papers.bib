@@ -21,12 +21,34 @@
   booktitle = {Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis},
   year = {2026},
   preview = {arachne-sc-2026.png},
+  html = {https://doi.ieeecomputersociety.org/10.1109/SC51908.2026.00050},
   pdf = {arachne-sc-2026.pdf},
+  code = {https://github.com/woshipapa/Arachne_artifact},
   abstract = {The rising demand for AI-generated videos is fueled by advances in large-scale Text-to-Video (T2V) models, trained on extensive datasets of video clips spanning diverse resolutions and durations. To address this data heterogeneity, current training methods often use a bucketing strategy that groups samples into discrete buckets for efficiency. However, this approach struggles to scale with compute and data volumes under static parallelism schemes, such as data and sequence parallelism, leading to significant workload imbalances and hardware under-utilization. In this paper, we present Arachne, a novel training framework for efficient T2V model training at scale. Arachne decomposes the training process into fine-grained computational units, called cascades, orchestrating their distributed execution and synchronization across the cluster through coordinated spatial and temporal optimization. Our comprehensive evaluation demonstrates that Arachne reduces iteration time by up to 65% over leading frameworks, exhibiting a positive scaling trend where its performance advantages amplify as training scale grows.}
 }
 
-@incollection{weng2025GreenMultiCluster,
+@article{trinity2026,
   selected = {true},
+  abbr = {Vicinagearth},
+  bibtex_show = {true},
+  author = {Yuankai Fan and Qizhen Weng and Xuelong Li},
+  title = {Computation-Bandwidth-Memory Trade-offs: {A} Unified Paradigm for {AI} Infrastructure},
+  journal = {Vicinagearth},
+  volume = {3},
+  number = {1},
+  pages = {11},
+  year = {2026},
+  month = sep,
+  issn = {3005-060X},
+  doi = {10.1007/s44336-026-00041-4},
+  html = {https://link.springer.com/article/10.1007/s44336-026-00041-4},
+  pdf = {trinity-arxiv-2025.pdf},
+  preview = {trinity-arxiv-2025.png},
+  abstract = {Large-scale artificial intelligence (AI) models are fundamentally transforming industries and redefining the paradigm of human–machine collaboration. While the technological revolution signals a new era of machine intelligence, the continued scaling of these models has exposed significant limitations in contemporary hardware architectures, manifesting as constraints on computational efficiency, interconnection bandwidth, and memory capacity. These three dimensions are inseparably intertwined, such that advances along any single axis often exacerbate bottlenecks in the others, rendering isolated optimizations increasingly ineffective. Achieving an optimal balance among them to maximize system efficiency therefore remains a central challenge in the design of scalable AI systems. To address this challenge, we introduce Computation-Bandwidth-Memory Trade-offs, termed the AI Trinity, a unified paradigm that positions computation, bandwidth, and memory as coequal pillars for next-generation AI infrastructure. At its core, AI Trinity enables a dynamic flow of resources across these pillars, transcending single-resource bottlenecks and adapting to diverse scenarios, thereby optimizing overall system performance to its maximum potential. Within this framework, AI Trinity identifies three fundamental trade-offs: (1) More Computation→Less Bandwidth, wherein computational resources are exploited to reduce data transmission under limited bandwidth conditions, (2) More Bandwidth→Less Memory, which exploits abundant communication capacity to populate or refresh memory when local storage resources are constrained, and (3) More Memory→Less Computation, whereby storage capacity are utilized to mitigate redundant computation when computational costs are prohibitive.}
+}
+
+@incollection{weng2025GreenMultiCluster,
+  selected = {false},
   abbr = {AI4Good},
   bibtex_show = {true},
   author = {Qizhen Weng and Yuankai Fan},
@@ -45,7 +67,7 @@
 }
 
 @article{fan2025NL2SQL,
-  selected = {true},
+  selected = {false},
   abbr = {Vicinagearth},
   bibtex_show = {true},
   author = {Yuankai Fan and Qizhen Weng and Yin Chen and X. Sean Wang},
@@ -79,7 +101,7 @@
 }
 
 @article{ckif2024,
-  selected = {true},
+  selected = {false},
   abbr = {KBS},
   bibtex_show = {true},
   author = {Yuankai Fan and Tonghui Ren and Can Huang and Beini Zheng and Yinan Jing and Zhenying He and Jinbao Li and Jianxin Li},
@@ -94,7 +116,7 @@
 }
 
 @inproceedings{metasql2024,
-  selected = {true},
+  selected = {false},
   abbr = {ICDE},
   bibtex_show = {true},
   author = {Yuankai Fan and Zhenying He and Tonghui Ren and Can Huang and Yinan Jing and Kai Zhang and X. Sean Wang},
@@ -110,7 +132,7 @@
 }
 
 @inproceedings{gar2023,
-  selected = {true},
+  selected = {false},
   abbr = {ICDE},
   bibtex_show = {true},
   author = {Yuankai Fan and Zhenying He and Tonghui Ren and Dianjun Guo and Lin Chen and Ruisi Zhu and Guanduo Chen and Yinan Jing and Kai Zhang and X. Sean Wang},
@@ -126,7 +148,7 @@
 }
 
 @inproceedings{gensql2023,
-  selected = {true},
+  selected = {false},
   abbr = {ICDE},
   bibtex_show = {true},
   author = {Yuankai Fan and Tonghui Ren and Zhenying He and X. Sean Wang and Ye Zhang and Xingang Li},
@@ -142,7 +164,7 @@
 }
 
 @article{red2025,
-  selected = {true},
+  selected = {false},
   abbr = {VLDB},
   bibtex_show = {true},
   author       = {Tonghui Ren and Chen Ke and Yuankai Fan and Yinan Jing and Zhenying He and Kai Zhang and X. Sean Wang},
@@ -237,21 +259,4 @@
   pdf = {zebra-www-2023.pdf},
   preview = {zebra-wwwj-2023.png},
   abstract = {Zebra focuses on the query with text classification on streaming data. We propose a novel method called Zebra with progressive pipelines to optimize the overload query situations.}
-}
-
-@article{trinity2025,
-  selected = {true},
-  abbr = {arxiv},
-  bibtex_show = {true},
-  author       = {Yuankai Fan and Qizhen Weng and Xuelong Li},
-  title        = {Computation-Bandwidth-Memory Trade-offs: {A} Unified Paradigm for {AI} Infrastructure},
-  journal      = {CoRR},
-  volume       = {abs/2601.11577},
-  year         = {2025},
-  doi          = {10.48550/ARXIV.2601.11577},
-  eprinttype   = {arXiv},
-  eprint       = {2601.11577},
-  pdf = {trinity-arxiv-2025},
-  preview = {trinity-arxiv-2025.png},
-  abstract = {Large-scale artificial intelligence (AI) models are fundamentally transforming industries and redefining the paradigm of human–machine collaboration. While the technological revolution signals a new era of machine intelligence, the continued scaling of these models has exposed significant limitations in contemporary hardware architectures, manifesting as constraints on computational efficiency, interconnection bandwidth, and memory capacity. These three dimensions are inseparably intertwined, such that advances along any single axis often exacerbate bottlenecks in the others, rendering isolated optimizations increasingly ineffective. Achieving an optimal balance among them to maximize system efficiency therefore remains a central challenge in the design of scalable AI systems. To address this challenge, we introduce Computation-Bandwidth-Memory Trade-offs, termed the AI Trinity, a unified paradigm that positions computation, bandwidth, and memory as coequal pillars for next-generation AI infrastructure. At its core, AI Trinity enables a dynamic flow of resources across these pillars, transcending single-resource bottlenecks and adapting to diverse scenarios, thereby optimizing overall system performance to its maximum potential. Within this framework, AI Trinity identifies three fundamental trade-offs: (1) More Computation→Less Bandwidth, wherein computational resources are exploited to reduce data transmission under limited bandwidth conditions, (2) More Bandwidth→Less Memory, which exploits abundant communication capacity to populate or refresh memory when local storage resources are constrained, and (3) More Memory→Less Computation, whereby storage capacity are utilized to mitigate redundant computation when computational costs are prohibitive.}
 }

@@ -1,57 +1,74 @@
 /*******************************************************************************
- * Themes
+ * Themes — World Labs (worldlabs.ai/atlas) Typography & Color System
  ******************************************************************************/
- 
+
 :root {
-  --global-bg-color: #{$white-color};
-  --global-code-bg-color: #{$code-bg-color-light};
-  --global-text-color: #{$black-color};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #005eb8;
-  --global-hover-color: #005eb8;
-  --global-footer-bg-color: #{$grey-color-dark};
-  --global-footer-text-color: #{$grey-color-light};
-  --global-footer-link-color: #{$white-color};
-  --global-distill-app-color: #{$grey-color};
-  --global-divider-color: rgba(0,0,0,.5);
-  --global-card-bg-color: #{$white-color};
-  --global-logo-bg-color: #{$white-color};
-  --global-journal-color: #{$journal-color};
-  --global-conference-color: #{$conference-color};
+  --font-heading: "Gilda Display", "Noto Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* World Labs light palette: porcelain ground #f9f9fb, charcoal ink #2e2e38, slate greys */
+  --global-bg-color: #f9f9fb;
+  --global-card-bg-color: #ffffff;
+  --global-code-bg-color: #f0f0f5;
+  --global-text-color: #2e2e38;
+  --global-text-color-light: #5f5f75;
+  --global-text-color-faint: #9494a8;
+  --global-theme-color: #4b5399;
+  --global-hover-color: #2e2e38;
+  --global-hover-text-color: #f9f9fb;
+  --global-Navbar-bg: rgba(249, 249, 251, 0.86);
+  --global-footer-bg-color: #2e2e38;
+  --global-footer-text-color: #c8c8d6;
+  --global-footer-link-color: #f9f9fb;
+  --global-distill-app-color: #5f5f75;
+  --global-divider-color: rgba(46, 46, 56, 0.1);
+  --global-border-strong: rgba(46, 46, 56, 0.2);
+  --global-pill-bg: rgba(46, 46, 56, 0.05);
+  --global-pill-hover-bg: rgba(46, 46, 56, 0.09);
+  --global-logo-bg-color: #ffffff;
+  --global-journal-color: #4b5399;
+  --global-conference-color: #2e2e38;
 
   .fa-sun {
-    display : none;
+    display: none;
   }
   .fa-moon {
     padding-left: 10px;
     padding-top: 12px;
-    display : block;
+    display: block;
   }
 }
 
-html[data-theme='dark'] {
-  --global-bg-color: #{$grey-color-dark};
-  --global-code-bg-color: #{$code-bg-color-dark};
-  --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color-light};
-  --global-theme-color: #e771a6;
-  --global-hover-color: #e771a6;
-  --global-footer-bg-color: #{$grey-color-light};
-  --global-footer-text-color: #{$grey-color-dark};
-  --global-footer-link-color: #{$black-color};
-  --global-distill-app-color: #{$grey-color-light};
-  --global-divider-color: #{$grey-color-light};
-  --global-card-bg-color: #{$grey-900};
-  --global-logo-bg-color: #{$white-color};
-  --global-journal-color: #{$journal-color};
-  --global-conference-color: #{$conference-color};
+html[data-theme="dark"] {
+  --global-bg-color: #131318;
+  --global-card-bg-color: #1b1b23;
+  --global-code-bg-color: #23232e;
+  --global-text-color: #f2f2f7;
+  --global-text-color-light: #a0a0b4;
+  --global-text-color-faint: #73738c;
+  --global-theme-color: #9aa2e8;
+  --global-hover-color: #f2f2f7;
+  --global-hover-text-color: #131318;
+  --global-Navbar-bg: rgba(19, 19, 24, 0.86);
+  --global-footer-bg-color: #1b1b23;
+  --global-footer-text-color: #a0a0b4;
+  --global-footer-link-color: #f2f2f7;
+  --global-distill-app-color: #a0a0b4;
+  --global-divider-color: rgba(249, 249, 251, 0.11);
+  --global-border-strong: rgba(249, 249, 251, 0.24);
+  --global-pill-bg: rgba(249, 249, 251, 0.06);
+  --global-pill-hover-bg: rgba(249, 249, 251, 0.12);
+  --global-logo-bg-color: #ffffff;
+  --global-journal-color: #7c85cf;
+  --global-conference-color: #363646;
 
   .fa-sun {
     padding-left: 10px;
     padding-top: 12px;
-    display : block;
+    display: block;
   }
   .fa-moon {
-    display : none;
+    display: none;
   }
 }

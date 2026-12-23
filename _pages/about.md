@@ -17,7 +17,8 @@ profile:
     
 
 news: true  # includes a list of news items
-openings: true
+research_projects: true
+# openings: true
 under_review_section: true
 under_review_papers:
   - title: "Kernel Holobionts: Exploring Heterogeneous Kernel Co-Execution for Efficient Unified Multimodal Model Training"
@@ -38,10 +39,10 @@ under_review_papers:
     authors: "<u>Yuankai Fan</u>, YiChen Zhong, Jiaqiang Ma, Jianyu Ren, Jiawei Shao, Xuelong Li*"
     status: "Manuscript under review."
     note: "Submitted to SIGMOD 2027."
-  - title: "MIDAS: Optimizing Mixed-Resolution Inference in DiTs via Discrepancy-Aware Adaptive Scheduling"
-    authors: "Kaikai Liu, Wenzhe Zhu*, Zejia Han, <u>Yuankai Fan</u>*, Yin Chen, Yongkun Li, Yinlong Xu, John C.S. Lui"
-    status: "Manuscript under review."
-    note: "Submitted to SIGMETRICS 2027."
+  # - title: "MIDAS: Optimizing Mixed-Resolution Inference in DiTs via Discrepancy-Aware Adaptive Scheduling"
+  #   authors: "Kaikai Liu, Wenzhe Zhu*, Zejia Han, <u>Yuankai Fan</u>*, Yin Chen, Yongkun Li, Yinlong Xu, John C.S. Lui"
+  #   status: "Manuscript under review."
+  #   note: "Submitted to SIGMETRICS 2027."
   - title: "Quilt: Approximate KV Cache Reuse for Efficient Vision-Language Model Inference"
     authors: "Shuheng Gao, <u>Yuankai Fan (Co-First Authors)</u>, Jiaqiang Ma, Jiawei Shao, Yongkun Li*, Xuelong Li*"
     status: "Manuscript under review."
@@ -59,8 +60,8 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: false  # includes social icons at the bottom of the page
 ---
 
-Hi👋 I am currently a **Senior Researcher** in AI Infrastructure Research Center at the Institute of Artificial Intelligence ([TeleAI](https://www.linkedin.com/company/the-institute-of-artificial-intelligence-china-telecom-teleai/)), China Telecom. My research lies at the intersection of AI/Data Infra, MLSys, and DB, with a particular focus on **efficient training & inference for large-scale models** (including vision-language models, generative diffusion models, and unified multimodal models), **efficient multimodal data processing & mangement**, and **distributed storage (caching) systems**.
+Hi👋 I am currently a **Researcher** in AI Infrastructure Research Center ([团队介绍](/assets/pdf/TeleAI-AIInfra-Intro.pdf)) at [TeleAI](https://www.linkedin.com/company/the-institute-of-artificial-intelligence-china-telecom-teleai/). My research now lies in AI Infra, with a focus on **efficient training & inference** and **storage systems**.
 
-Before TeleAI, I was a postdoc at [Fudan University](https://cs.fudan.edu.cn), where I focus on **AI for database systems**. Pior to that, I worked for [Microsoft](https://www.microsoft.com/en-us/aprd/aboutus/team-cai) as a senior engineer, gaining extensive experience in (Windows) **system development** as well as (Azure) **AI services**, and earlier served as a software engineer at EMC<sup>2</sup> (now part of [DELL Technologies](https://www.dell.com/en-ae/lp)), specializing in **cloud storage technology**.
+Before TeleAI, I was a postdoc at [FDU](https://cs.fudan.edu.cn) focusing on **AI for DBs**. Pior to that, I worked for [Microsoft](https://www.microsoft.com/en-us/aprd/aboutus/team-cai) as a senior engineer for (Windows) **system development**, and earlier served as an engineer at EMC<sup>2</sup> (now part of [DELL](https://www.dell.com/en-ae/lp)), specializing in **cloud storage**.
 
 I received my Ph.D in CS from [FDU](https://cs.fudan.edu.cn) under the guidance of Prof. [X. Sean Wang](https://daslab.fudan.edu.cn/61/83/c26852a287107/page.htm) (and Prof. Zhenying He), and also hold a B.Eng. degree from [YSU](https://english.ysu.edu.cn).

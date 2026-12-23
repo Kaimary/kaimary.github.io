@@ -47,6 +47,7 @@ layout: default
 
     <div class="clearfix about-content">{{ content }}</div>
 
+    {% comment %}
     <!-- Openings -->
     {% if page.openings %}
       <h2 class="openings-heading">Openings</h2>
@@ -56,6 +57,21 @@ layout: default
       <p class="openings-text">
         Our team works on making large-scale AI training and inference more efficient, reliable, and accessible. For an overview of our team, please see <a href="{{ '/assets/pdf/TeleAI-AIInfra-Intro.pdf' | relative_url }}">AI基础设施研究所介绍</a>.
       </p>
+    {% endif %}
+    {% endcomment %}
+
+    <!-- Research Projects -->
+    {% if page.research_projects and site.data.research_projects %}
+      <div class="section-heading-row section-heading-row--quote">
+        <div>
+          <h2 class="research-projects-heading">
+            <a href="{{ '/projects/' | relative_url }}" style="color: inherit">Projects</a>
+          </h2>
+          <blockquote class="section-quote">“Infra, in contrast.”</blockquote>
+        </div>
+        <a class="section-more-link" href="{{ '/projects/' | relative_url }}">All projects →</a>
+      </div>
+      {% include research_projects.liquid featured_only=true %}
     {% endif %}
 
     <!-- News -->
@@ -82,9 +98,12 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2 class="selected-publications-heading">
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-      </h2>
+      <div class="section-heading-row">
+        <h2 class="selected-publications-heading">
+          <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
+        </h2>
+        <a class="section-more-link" href="{{ '/publications/' | relative_url }}">Full list →</a>
+      </div>
       {% include selected_papers.liquid %}
     {% endif %}
 

@@ -1,0 +1,29 @@
+# Research System Projects
+# ------------------------------------------------------------------------------
+# Add new projects at the top of this list. Each item automatically renders as a
+# "Build with Atlas"-style video card on the homepage (when `featured: true`)
+# and on the `/projects/` page (with automatic category filtering once 2+
+# categories exist).
+#
+# Template for future projects (e.g., Fluxon, Kernel Holobionts, ReactServe):
+#
+# - id: fluxon
+#   title: "Fluxon"
+#   venue: "SIGMOD ’27 (Sub.)"
+#   category: "Storage & Caching"
+#   featured: true
+#   video: "/assets/video/projects/fluxon-showcase.mp4"
+#   poster: "/assets/img/projects/fluxon-poster.jpg"
+#   summary: "Unified L2–L3 KV cache offloading across DRAM and NVMe tiers for long-context LLM and agentic serving."
+#   project_page: "https://ai-infra-team.github.io/Fluxon/"
+# ------------------------------------------------------------------------------
+
+- id: arachne
+  title: "Arachne"
+  venue: "SC ’26"
+  category: "Distributed Training"
+  featured: true
+  video: "/assets/video/projects/arachne-showcase.mp4"
+  poster: "/assets/img/projects/arachne-poster.jpg"
+  summary: "Breaks text-to-video training into cascades with dynamic parallelism — cutting iteration time by up to 1.65× over Megatron-LM and dropping GPU idle time to 8.1%."
+  project_page: "https://ai-infra-team.github.io/Arachne/"

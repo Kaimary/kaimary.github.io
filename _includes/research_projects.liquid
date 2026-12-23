@@ -1,0 +1,155 @@
+{% if include.featured_only %}
+  {% assign atlas_items = site.data.research_projects | where: "featured", true %}
+{% else %}
+  {% assign atlas_items = site.data.research_projects %}
+{% endif %}
+
+{% if atlas_items and atlas_items.size > 0 %}
+  {% assign atlas_categories = atlas_items | map: "category" | compact | uniq %}
+
+  <div class="atlas-projects-wrap">
+    {% if include.show_filters and atlas_categories.size > 1 %}
+      <div class="atlas-project-filters" role="tablist" aria-label="Project categories">
+        <button class="atlas-filter-pill active" type="button" data-atlas-filter="all">All</button>
+        {% for cat in atlas_categories %}
+          <button class="atlas-filter-pill" type="button" data-atlas-filter="{{ cat | slugify }}">{{ cat }}</button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="atlas-projects-grid {% if atlas_items.size == 1 %}atlas-projects-grid--single{% else %}atlas-projects-grid--multi{% endif %}">
+      {% for p in atlas_items %}
+        {% assign video_src = nil %}
+        {% if p.video %}
+          {% if p.video contains '://' %}
+            {% assign video_src = p.video %}
+          {% else %}
+            {% assign video_src = p.video | relative_url %}
+          {% endif %}
+        {% endif %}
+
+        {% assign poster_src = nil %}
+        {% if p.poster %}
+          {% if p.poster contains '://' %}
+            {% assign poster_src = p.poster %}
+          {% else %}
+            {% assign poster_src = p.poster | relative_url %}
+          {% endif %}
+        {% endif %}
+
+        <article class="atlas-project-card" data-atlas-category="{{ p.category | slugify }}">
+          <div class="atlas-project-media">
+            {% if video_src %}
+              <video
+                class="atlas-project-video"
+                src="{{ video_src }}"
+                {% if poster_src %}poster="{{ poster_src }}"{% endif %}
+                autoplay
+                loop
+                muted
+                playsinline
+                disablepictureinpicture
+                preload="metadata"
+                aria-label="{{ p.title }} system showcase video"
+              ></video>
+              <button class="atlas-video-toggle" type="button" aria-label="Pause or play {{ p.title }} video" title="Pause / Play">
+                <i class="fa-solid fa-pause" aria-hidden="true"></i>
+              </button>
+            {% elsif poster_src %}
+              <img class="atlas-project-img" src="{{ poster_src }}" alt="{{ p.title }} preview" loading="lazy">
+            {% endif %}
+          </div>
+
+          <div class="atlas-project-body">
+            {% if p.venue or p.category %}
+              <div class="atlas-project-meta">
+                {% if p.venue %}
+                  <span class="atlas-badge atlas-badge--venue">{{ p.venue }}</span>
+                {% endif %}
+                {% if p.category %}
+                  <span class="atlas-badge atlas-badge--cat">{{ p.category }}</span>
+                {% endif %}
+              </div>
+            {% endif %}
+
+            <h3 class="atlas-project-title">
+              {% if p.project_page %}
+                <a href="{{ p.project_page }}" target="_blank" rel="noopener">{{ p.title }}</a>
+              {% else %}
+                {{ p.title }}
+              {% endif %}
+            </h3>
+
+            {% if p.summary %}
+              <p class="atlas-project-summary">{{ p.summary }}</p>
+            {% endif %}
+
+            {% if p.project_page %}
+              <div class="atlas-project-links">
+                <a class="atlas-pill atlas-pill--primary" href="{{ p.project_page }}" target="_blank" rel="noopener">
+                  Project Page <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.__atlasProjectsBound) return;
+      window.__atlasProjectsBound = true;
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".atlas-project-media").forEach(function (wrap) {
+          var video = wrap.querySelector("video.atlas-project-video");
+          var btn = wrap.querySelector(".atlas-video-toggle");
+          if (!video || !btn) return;
+
+          function syncIcon() {
+            var icon = btn.querySelector("i");
+            var paused = video.paused;
+            wrap.classList.toggle("is-paused", paused);
+            if (icon) {
+              icon.className = paused ? "fa-solid fa-play" : "fa-solid fa-pause";
+            }
+          }
+
+          function togglePlay(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (video.paused) {
+              video.play().catch(function () {});
+            } else {
+              video.pause();
+            }
+          }
+
+          btn.addEventListener("click", togglePlay);
+          video.addEventListener("click", togglePlay);
+          video.addEventListener("play", syncIcon);
+          video.addEventListener("pause", syncIcon);
+        });
+
+        document.querySelectorAll(".atlas-projects-wrap").forEach(function (section) {
+          var pills = Array.from(section.querySelectorAll(".atlas-filter-pill"));
+          var cards = Array.from(section.querySelectorAll(".atlas-project-card"));
+          if (!pills.length) return;
+
+          pills.forEach(function (pill) {
+            pill.addEventListener("click", function () {
+              var target = pill.getAttribute("data-atlas-filter");
+              pills.forEach(function (p) { p.classList.toggle("active", p === pill); });
+              cards.forEach(function (c) {
+                var match = target === "all" || c.getAttribute("data-atlas-category") === target;
+                c.hidden = !match;
+              });
+            });
+          });
+        });
+      });
+    })();
+  </script>
+{% endif %}

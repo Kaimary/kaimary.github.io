@@ -2,21 +2,14 @@
 layout: page
 title: Projects
 permalink: /projects/
-description:
+quote: "“Infra, in contrast.”"
 nav: true
 nav_order: 5
 ---
 
-<!-- ## Contributing
+{% include research_projects.liquid show_filters=true %}
 
-- 🔥 [SGLang](https://github.com/sgl-project/sglang): [PR#18213](https://github.com/sgl-project/sglang/pull/18213): "[Bugfix] Fix model output corruption caused by EPLB rebalance (Eager and CUDA Graph modes)"
-- 💃 [VeRL](https://github.com/verl-project/verl): [PR#2629](https://github.com/verl-project/verl/pull/2629): "[rollout, trainer] feat: Enabling Request Skewness Scheduler towards near-equal generated token in rollout"
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/qzweng/qzweng.github.io/refs/heads/master/assets/img/projects/verl_pr_compare.png" alt="VeRL Enabling Skewness Scheduler Comparison" style="max-width: 720px; width: 100%; margin: 1rem 0;">
-</div> -->
-
-## Maintaining
+## Open-Source &amp; Infrastructure
 
 - 🎨 [TeleFuser](https://github.com/Tele-AI/TeleFuser): multimodal generative model inference framework
 - 🎨 [Fluxon](https://github.com/Tele-AI/Fluxon): communication and storage infrastructure for next-generation large-scale models 
