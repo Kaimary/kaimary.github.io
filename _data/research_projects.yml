@@ -15,7 +15,7 @@
 #   video: "/assets/video/projects/fluxon-showcase.mp4"
 #   poster: "/assets/img/projects/fluxon-poster.jpg"
 #   summary: "Unified L2–L3 KV cache offloading across DRAM and NVMe tiers for long-context LLM and agentic serving."
-#   project_page: "https://ai-infra-team.github.io/Fluxon/"
+#   project_page: "https://ai-infra-team.github.io/Fluxon-Page/"
 # ------------------------------------------------------------------------------
 
 - id: arachne
@@ -26,7 +26,7 @@
   video: "/assets/video/projects/arachne-showcase.mp4"
   poster: "/assets/img/projects/arachne-poster.jpg"
   summary: "Breaks text-to-video training into cascades with dynamic parallelism — cutting iteration time by up to 1.65× over Megatron-LM and dropping GPU idle time to 8.1%."
-  project_page: "https://ai-infra-team.github.io/Arachne/"
+  project_page: "https://ai-infra-team.github.io/Arachne-Page/"
 
 - id: fluxon
   title: "Fluxon"
