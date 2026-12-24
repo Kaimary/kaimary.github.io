@@ -62,6 +62,6 @@ social: false  # includes social icons at the bottom of the page
 
 Hi👋 I am currently a **Researcher** in AI Infrastructure Research Center ([团队介绍](/assets/pdf/TeleAI-AIInfra-Intro.pdf)) at [TeleAI](https://www.linkedin.com/company/the-institute-of-artificial-intelligence-china-telecom-teleai/). My research now lies in AI Infra, with a focus on **efficient training & inference** and **storage systems**.
 
-Before TeleAI, I was a postdoc at [FDU](https://cs.fudan.edu.cn) focusing on **AI for DBs**. Pior to that, I worked for [Microsoft](https://www.microsoft.com/en-us/aprd/aboutus/team-cai) as a senior engineer for (Windows) **system development**, and earlier served as an engineer at EMC<sup>2</sup> (now part of [DELL](https://www.dell.com/en-ae/lp)), specializing in **cloud storage**.
+Before TeleAI, I was a postdoc at [FDU](https://cs.fudan.edu.cn) focusing on **AI for DBs**. Pior to that, I worked for [Microsoft](https://www.microsoft.com/en-us/aprd/aboutus/team-cai) as a senior engineer for **system development**, and earlier at EMC<sup>2</sup> (now part of [DELL](https://www.dell.com/en-ae/lp)), specializing in **cloud storage**.
 
 I received my Ph.D in CS from [FDU](https://cs.fudan.edu.cn) under the guidance of Prof. [X. Sean Wang](https://daslab.fudan.edu.cn/61/83/c26852a287107/page.htm) (and Prof. Zhenying He), and also hold a B.Eng. degree from [YSU](https://english.ysu.edu.cn).
