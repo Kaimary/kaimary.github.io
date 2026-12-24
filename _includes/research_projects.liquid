@@ -44,7 +44,6 @@
                 class="atlas-project-video"
                 src="{{ video_src }}"
                 {% if poster_src %}poster="{{ poster_src }}"{% endif %}
-                autoplay
                 loop
                 muted
                 playsinline
@@ -108,6 +107,12 @@
           var btn = wrap.querySelector(".atlas-video-toggle");
           if (!video || !btn) return;
 
+          var wasPausedOnDown = null;
+          var lastPlayAt = 0;
+
+          video.defaultMuted = true;
+          video.muted = true;
+
           function syncIcon() {
             var icon = btn.querySelector("i");
             var paused = video.paused;
@@ -117,20 +122,47 @@
             }
           }
 
+          wrap.addEventListener("pointerdown", function () {
+            wasPausedOnDown = video.paused;
+          }, true);
+          wrap.addEventListener("touchstart", function () {
+            wasPausedOnDown = video.paused;
+          }, { capture: true, passive: true });
+
           function togglePlay(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (video.paused) {
-              video.play().catch(function () {});
+            var shouldPlay = wasPausedOnDown !== null ? wasPausedOnDown : video.paused;
+            wasPausedOnDown = null;
+
+            if (shouldPlay) {
+              if (video.paused) {
+                e.preventDefault();
+                e.stopPropagation();
+                video.muted = true;
+                video.play().catch(function () { syncIcon(); });
+              }
             } else {
+              if (Date.now() - lastPlayAt < 250) return;
+              e.preventDefault();
+              e.stopPropagation();
               video.pause();
             }
           }
 
           btn.addEventListener("click", togglePlay);
           video.addEventListener("click", togglePlay);
-          video.addEventListener("play", syncIcon);
+          video.addEventListener("play", function () {
+            lastPlayAt = Date.now();
+            syncIcon();
+          });
+          video.addEventListener("playing", syncIcon);
           video.addEventListener("pause", syncIcon);
+
+          var startPromise = video.play();
+          if (startPromise && typeof startPromise.then === "function") {
+            startPromise.then(syncIcon).catch(function () { syncIcon(); });
+          } else {
+            syncIcon();
+          }
         });
 
         document.querySelectorAll(".atlas-projects-wrap").forEach(function (section) {

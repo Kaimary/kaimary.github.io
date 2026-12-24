@@ -1023,8 +1023,21 @@ html[data-theme="dark"] .atlas-project-card {
     cursor: pointer;
   }
 
+  video.atlas-project-video {
+    &::-webkit-media-controls,
+    &::-webkit-media-controls-enclosure,
+    &::-webkit-media-controls-panel,
+    &::-webkit-media-controls-play-button,
+    &::-webkit-media-controls-overlay-play-button,
+    &::-webkit-media-controls-start-playback-button {
+      display: none !important;
+      -webkit-appearance: none !important;
+    }
+  }
+
   .atlas-video-toggle {
     position: absolute;
+    z-index: 2;
     left: 0.65rem;
     bottom: 0.65rem;
     width: 30px;
