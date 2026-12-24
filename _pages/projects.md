@@ -4,7 +4,7 @@ title: Projects
 permalink: /projects/
 quote: "“Infra, in contrast.”"
 nav: true
-nav_order: 5
+nav_order: 2
 ---
 
 {% include research_projects.liquid show_filters=true %}
