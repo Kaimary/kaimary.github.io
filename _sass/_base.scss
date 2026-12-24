@@ -961,6 +961,14 @@ html[data-theme="dark"] .atlas-filter-pill {
     }
   }
 
+  &--two {
+    grid-template-columns: 1fr;
+
+    @media (min-width: 720px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   &--multi {
     grid-template-columns: 1fr;
 
@@ -1133,6 +1141,8 @@ html[data-theme="dark"] .atlas-badge {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
   margin-top: auto;
   padding-top: 0.35rem;
 }

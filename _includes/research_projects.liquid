@@ -17,7 +17,7 @@
       </div>
     {% endif %}
 
-    <div class="atlas-projects-grid {% if atlas_items.size == 1 %}atlas-projects-grid--single{% else %}atlas-projects-grid--multi{% endif %}">
+    <div class="atlas-projects-grid {% if atlas_items.size == 1 %}atlas-projects-grid--single{% elsif atlas_items.size == 2 %}atlas-projects-grid--two{% else %}atlas-projects-grid--multi{% endif %}">
       {% for p in atlas_items %}
         {% assign video_src = nil %}
         {% if p.video %}
