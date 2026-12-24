@@ -25,7 +25,7 @@
   featured: true
   video: "/assets/video/projects/arachne-showcase.mp4"
   poster: "/assets/img/projects/arachne-poster.jpg"
-  summary: "Breaks text-to-video training into cascades with dynamic parallelism — cutting iteration time to 1.65× over Megatron-LM and dropping GPU idle time to 8.1%."
+  summary: "Breaks text-to-video training into cascades with dynamic parallelism — cutting time to 1.65× over Megatron-LM and dropping GPU idle time to 8.1%."
   project_page: "https://ai-infra-team.github.io/Arachne-Page/"
 
 - id: fluxon
