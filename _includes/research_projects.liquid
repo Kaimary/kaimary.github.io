@@ -17,7 +17,7 @@
       </div>
     {% endif %}
 
-    <div class="atlas-projects-grid {% if atlas_items.size == 1 %}atlas-projects-grid--single{% elsif atlas_items.size == 2 %}atlas-projects-grid--two{% else %}atlas-projects-grid--multi{% endif %}">
+    <div class="atlas-projects-track {% if atlas_items.size == 1 %}is-count-1{% elsif atlas_items.size == 2 %}is-count-2{% else %}is-count-many{% endif %}">
       {% for p in atlas_items %}
         {% assign video_src = nil %}
         {% if p.video %}
@@ -94,6 +94,20 @@
         </article>
       {% endfor %}
     </div>
+
+    <div class="atlas-carousel-nav"{% if atlas_items.size <= 1 %} hidden{% endif %}>
+      <div class="atlas-carousel-progress" role="progressbar" aria-label="Projects scroll progress">
+        <span class="atlas-carousel-thumb"></span>
+      </div>
+      <div class="atlas-carousel-arrows">
+        <button class="atlas-carousel-btn atlas-carousel-prev" type="button" aria-label="Scroll projects left" disabled>
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button class="atlas-carousel-btn atlas-carousel-next" type="button" aria-label="Scroll projects right">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -166,20 +180,96 @@
         });
 
         document.querySelectorAll(".atlas-projects-wrap").forEach(function (section) {
+          var track = section.querySelector(".atlas-projects-track");
+          var nav = section.querySelector(".atlas-carousel-nav");
+          var prevBtn = section.querySelector(".atlas-carousel-prev");
+          var nextBtn = section.querySelector(".atlas-carousel-next");
+          var progress = section.querySelector(".atlas-carousel-progress");
+          var thumb = section.querySelector(".atlas-carousel-thumb");
           var pills = Array.from(section.querySelectorAll(".atlas-filter-pill"));
           var cards = Array.from(section.querySelectorAll(".atlas-project-card"));
-          if (!pills.length) return;
 
-          pills.forEach(function (pill) {
-            pill.addEventListener("click", function () {
-              var target = pill.getAttribute("data-atlas-filter");
-              pills.forEach(function (p) { p.classList.toggle("active", p === pill); });
-              cards.forEach(function (c) {
-                var match = target === "all" || c.getAttribute("data-atlas-category") === target;
-                c.hidden = !match;
+          function getVisibleCards() {
+            return cards.filter(function (c) { return !c.hidden; });
+          }
+
+          function getStep() {
+            if (!track) return 360;
+            var vis = getVisibleCards();
+            if (!vis.length) return track.clientWidth * 0.8;
+            var style = window.getComputedStyle(track);
+            var gap = parseFloat(style.columnGap || style.gap || "20") || 20;
+            return vis[0].getBoundingClientRect().width + gap;
+          }
+
+          function syncCarouselUI() {
+            if (!track || !nav) return;
+            var visCount = getVisibleCards().length;
+            track.classList.toggle("is-count-1", visCount === 1);
+            track.classList.toggle("is-count-2", visCount === 2);
+            track.classList.toggle("is-count-many", visCount >= 3);
+
+            var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+            var canScroll = maxScroll > 4;
+            nav.hidden = !canScroll;
+            if (!canScroll) return;
+
+            var sl = Math.max(0, Math.min(maxScroll, track.scrollLeft));
+            if (prevBtn) prevBtn.disabled = sl <= 3;
+            if (nextBtn) nextBtn.disabled = sl >= maxScroll - 3;
+
+            if (thumb && track.scrollWidth > 0) {
+              var ratio = Math.max(0.18, Math.min(1, track.clientWidth / track.scrollWidth));
+              var pct = maxScroll > 0 ? sl / maxScroll : 0;
+              var thumbW = ratio * 100;
+              var leftPct = pct * (100 - thumbW);
+              thumb.style.width = thumbW.toFixed(2) + "%";
+              thumb.style.left = leftPct.toFixed(2) + "%";
+            }
+          }
+
+          if (track) {
+            track.addEventListener("scroll", syncCarouselUI, { passive: true });
+            window.addEventListener("resize", syncCarouselUI);
+
+            if (prevBtn) {
+              prevBtn.addEventListener("click", function () {
+                track.scrollBy({ left: -getStep(), behavior: "smooth" });
+              });
+            }
+            if (nextBtn) {
+              nextBtn.addEventListener("click", function () {
+                track.scrollBy({ left: getStep(), behavior: "smooth" });
+              });
+            }
+            if (progress) {
+              progress.addEventListener("click", function (e) {
+                var rect = progress.getBoundingClientRect();
+                if (!rect.width) return;
+                var frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+                track.scrollTo({ left: frac * maxScroll, behavior: "smooth" });
+              });
+            }
+          }
+
+          if (pills.length) {
+            pills.forEach(function (pill) {
+              pill.addEventListener("click", function () {
+                var target = pill.getAttribute("data-atlas-filter");
+                pills.forEach(function (p) { p.classList.toggle("active", p === pill); });
+                cards.forEach(function (c) {
+                  var match = target === "all" || c.getAttribute("data-atlas-category") === target;
+                  c.hidden = !match;
+                });
+                if (track) track.scrollTo({ left: 0, behavior: "auto" });
+                requestAnimationFrame(syncCarouselUI);
               });
             });
-          });
+          }
+
+          requestAnimationFrame(syncCarouselUI);
+          window.addEventListener("load", syncCarouselUI);
         });
       });
     })();
