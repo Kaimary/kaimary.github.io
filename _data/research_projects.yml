@@ -36,3 +36,12 @@
   poster: "/assets/img/projects/fluxon-poster.jpg"
   summary: "Unifies L2 host memory and L3 distributed storage into one elastic KV cache — cutting TTFT by up to 1.81× and lifting throughput by 1.36× under shifting load."
   project_page: "https://ai-infra-team.github.io/Fluxon-Page/"
+
+- id: lichen
+  title: "Lichen"
+  category: "GPU Kernels & Compiler"
+  featured: true
+  video: "/assets/video/projects/lichen-showcase.mp4"
+  poster: "/assets/img/projects/lichen-poster.jpg"
+  summary: "Pairs compute-heavy GEMMs and memory-bound row operators into adaptive kernel holobionts — speeding up unified multimodal training by up to 1.53× across 25 layouts."
+  project_page: "https://ai-infra-team.github.io/Lichen-Page/"
