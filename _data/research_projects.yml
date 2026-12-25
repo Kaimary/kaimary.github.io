@@ -43,5 +43,5 @@
   featured: true
   video: "/assets/video/projects/lichen-showcase.mp4"
   poster: "/assets/img/projects/lichen-poster.jpg"
-  summary: "Pairs compute-heavy GEMMs and memory-bound row operators into adaptive kernel holobionts — speeding up unified multimodal training by up to 1.53× across 25 layouts."
+  summary: "Pairs heterogeneous two kernels into holobionts — speeding up unified multimodal training by up to 1.53× across 25 layouts."
   project_page: "https://ai-infra-team.github.io/Lichen-Page/"
