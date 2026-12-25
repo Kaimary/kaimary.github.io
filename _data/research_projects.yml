@@ -25,7 +25,7 @@
   featured: true
   video: "/assets/video/projects/arachne-showcase.mp4"
   poster: "/assets/img/projects/arachne-poster.jpg"
-  summary: "Breaks text-to-video training into cascades with dynamic parallelism — cutting time to 1.65× over Megatron-LM and dropping GPU idle time to 8.1%."
+  summary: "Breaks text-to-video training into cascades with dynamic parallelism — cutting time to 1.65× and dropping GPU idle time to 8.1%."
   project_page: "https://ai-infra-team.github.io/Arachne-Page/"
 
 - id: fluxon
@@ -34,7 +34,7 @@
   featured: true
   video: "/assets/video/projects/fluxon-showcase.mp4"
   poster: "/assets/img/projects/fluxon-poster.jpg"
-  summary: "Unifies L2 host memory and L3 distributed storage into one elastic KV cache — cutting TTFT by up to 1.81× and lifting throughput by 1.36× under shifting load."
+  summary: "Unifies L2 and L3 into one KV pool — cutting TTFT by up to 1.81× and lifting throughput by 1.36×."
   project_page: "https://ai-infra-team.github.io/Fluxon-Page/"
 
 - id: lichen
@@ -43,5 +43,5 @@
   featured: true
   video: "/assets/video/projects/lichen-showcase.mp4"
   poster: "/assets/img/projects/lichen-poster.jpg"
-  summary: "Pairs heterogeneous two kernels into holobionts — speeding up unified multimodal training by up to 1.53× across 25 layouts."
+  summary: "Pairs heterogeneous kernels into holobionts — speeding up unified multimodal training by up to 1.53×."
   project_page: "https://ai-infra-team.github.io/Lichen-Page/"
