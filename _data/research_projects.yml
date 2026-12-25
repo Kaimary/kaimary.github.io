@@ -41,7 +41,7 @@
   title: "Lichen"
   category: "GPU Kernels & Compiler"
   featured: true
-  video: "/assets/video/projects/lichen-showcase.mp4"
-  poster: "/assets/img/projects/lichen-poster.jpg"
+  video: "/assets/video/projects/lichen-showcase.mp4?v=4"
+  poster: "/assets/img/projects/lichen-poster.jpg?v=2"
   summary: "Pairs heterogeneous kernels into holobionts — speeding up unified multimodal training by up to 1.53×."
   project_page: "https://ai-infra-team.github.io/Lichen-Page/"
