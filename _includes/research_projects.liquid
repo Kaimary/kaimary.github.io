@@ -60,6 +60,22 @@
           </div>
 
           <div class="atlas-project-body">
+            <div class="atlas-project-head">
+              <h3 class="atlas-project-title">
+                {% if p.project_page %}
+                  <a href="{{ p.project_page }}" target="_blank" rel="noopener">{{ p.title }}</a>
+                {% else %}
+                  {{ p.title }}
+                {% endif %}
+              </h3>
+
+              {% if p.project_page %}
+                <a class="atlas-pill atlas-pill--compact" href="{{ p.project_page }}" target="_blank" rel="noopener">
+                  Project Page <span aria-hidden="true">↗</span>
+                </a>
+              {% endif %}
+            </div>
+
             {% if p.venue or p.category %}
               <div class="atlas-project-meta">
                 {% if p.venue %}
@@ -71,24 +87,8 @@
               </div>
             {% endif %}
 
-            <h3 class="atlas-project-title">
-              {% if p.project_page %}
-                <a href="{{ p.project_page }}" target="_blank" rel="noopener">{{ p.title }}</a>
-              {% else %}
-                {{ p.title }}
-              {% endif %}
-            </h3>
-
             {% if p.summary %}
               <p class="atlas-project-summary">{{ p.summary }}</p>
-            {% endif %}
-
-            {% if p.project_page %}
-              <div class="atlas-project-links">
-                <a class="atlas-pill atlas-pill--primary" href="{{ p.project_page }}" target="_blank" rel="noopener">
-                  Project Page <span aria-hidden="true">↗</span>
-                </a>
-              </div>
             {% endif %}
           </div>
         </article>
